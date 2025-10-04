@@ -1,0 +1,51 @@
+// Grade Calculator Program
+// Author: Emory Quirola Quinche
+// Date: [Insert Date]
+// Purpose: This program calculates the average of student grades and outputs the corresponding letter grade.
+
+import java.util.Scanner;
+
+public class GradeCalculator {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Ask the user how many grades they want to enter
+        System.out.print("Enter number of grades: ");
+        int n = sc.nextInt();
+
+        // Create an array to store the grades
+        int[] grades = new int[n];
+        int sum = 0; // This will hold the total of all grades
+
+        // Loop to get each grade from the user
+        for (int i = 0; i < n; i++) {
+            System.out.print("Enter grade #" + (i + 1) + ": ");
+            grades[i] = sc.nextInt(); // Store the grade in the array
+            sum += grades[i]; // Add the grade to the total sum
+        }
+
+        // Calculate the average by dividing total sum by number of grades
+        double average = (double) sum / n;
+        char letterGrade; // Variable to store the letter grade
+
+        // Determine the letter grade based on the average
+        if (average >= 90) {
+            letterGrade = 'A';
+        } else if (average >= 80) {
+            letterGrade = 'B';
+        } else if (average >= 70) {
+            letterGrade = 'C';
+        } else if (average >= 60) {
+            letterGrade = 'D';
+        } else {
+            letterGrade = 'F';
+        }
+
+        // Display the results to the user
+        System.out.println("Average: " + average);
+        System.out.println("Letter Grade: " + letterGrade);
+
+        // Close the scanner to prevent resource leaks
+        sc.close();
+    }
+}
